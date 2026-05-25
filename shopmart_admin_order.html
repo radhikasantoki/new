@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopMart Admin - Orders</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+
+.header{
+    background:#1f2937;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#f59e0b;
+}
+
+.navbar{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#f59e0b;
+}
+
+/* PAGE TITLE */
+
+.page-title{
+    padding:25px;
+}
+
+.page-title h1{
+    font-size:32px;
+    color:#111827;
+}
+
+/* FILTER BAR */
+
+.filters{
+    width:95%;
+    margin:auto;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.filters select,
+.filters input{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+    min-width:220px;
+}
+
+/* TABLE */
+
+.table-container{
+    width:95%;
+    margin:auto;
+    background:white;
+    border-radius:10px;
+    overflow-x:auto;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#111827;
+    color:white;
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+/* STATUS */
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.delivered{
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.shipped{
+    background:#dbeafe;
+    color:#1e40af;
+}
+
+.processing{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.cancelled{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* ACTION BUTTONS */
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    padding:8px 14px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    transition:0.3s;
+}
+
+.view-btn{
+    background:#3b82f6;
+}
+
+.view-btn:hover{
+    background:#2563eb;
+}
+
+.invoice-btn{
+    background:#10b981;
+}
+
+.invoice-btn:hover{
+    background:#059669;
+}
+
+.track-btn{
+    background:#8b5cf6;
+}
+
+.track-btn:hover{
+    background:#7c3aed;
+}
+
+.cancel-btn{
+    background:#ef4444;
+}
+
+.cancel-btn:hover{
+    background:#dc2626;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .page-title h1{
+        font-size:26px;
+    }
+
+    .filters{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="logo">ShopMart Admin</div>
+
+    <div class="navbar">
+        <a href="#">📊 Dashboard</a>
+        <a href="#">📦 Products</a>
+        <a href="#">🧾 Orders</a>
+        <a href="#">👥 Users</a>
+        <a href="#">📈 Reports</a>
+        <a href="#">⚙️ Settings</a>
+        <a href="#">← Back to site</a>
+    </div>
+
+</div>
+
+<!-- PAGE TITLE -->
+
+<div class="page-title">
+    <h1>Orders Management</h1>
+</div>
+
+<!-- FILTERS -->
+
+<div class="filters">
+
+    <select>
+        <option>All Status</option>
+        <option>Delivered</option>
+        <option>Shipped</option>
+        <option>Processing</option>
+        <option>Cancelled</option>
+    </select>
+
+    <input type="date">
+
+    <input type="text" placeholder="Search order ID or customer">
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td>#40293</td>
+            <td>Rahul Sharma</td>
+            <td>3</td>
+            <td>₹10,397</td>
+            <td>UPI</td>
+            <td><span class="status delivered">Delivered</span></td>
+            <td>May 19</td>
+            <td>
+                <div class="actions">
+                    <button class="btn view-btn">View</button>
+                    <button class="btn invoice-btn">Invoice</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>#40292</td>
+            <td>Priya Patel</td>
+            <td>1</td>
+            <td>₹35,999</td>
+            <td>Card</td>
+            <td><span class="status shipped">Shipped</span></td>
+            <td>May 19</td>
+            <td>
+                <div class="actions">
+                    <button class="btn view-btn">View</button>
+                    <button class="btn track-btn">Track</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>#40291</td>
+            <td>Arjun Mehta</td>
+            <td>2</td>
+            <td>₹3,398</td>
+            <td>COD</td>
+            <td><span class="status processing">Processing</span></td>
+            <td>May 18</td>
+            <td>
+                <div class="actions">
+                    <button class="btn view-btn">View</button>
+                    <button class="btn cancel-btn">Cancel</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>#40290</td>
+            <td>Sneha Roy</td>
+            <td>1</td>
+            <td>₹799</td>
+            <td>Wallet</td>
+            <td><span class="status cancelled">Cancelled</span></td>
+            <td>May 18</td>
+            <td>
+                <div class="actions">
+                    <button class="btn view-btn">View</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>#40289</td>
+            <td>Vikram Singh</td>
+            <td>5</td>
+            <td>₹18,250</td>
+            <td>Card</td>
+            <td><span class="status delivered">Delivered</span></td>
+            <td>May 17</td>
+            <td>
+                <div class="actions">
+                    <button class="btn view-btn">View</button>
+                    <button class="btn invoice-btn">Invoice</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>#40288</td>
+            <td>Anita Desai</td>
+            <td>2</td>
+            <td>₹2,198</td>
+            <td>UPI</td>
+            <td><span class="status delivered">Delivered</span></td>
+            <td>May 16</td>
+            <td>
+                <div class="actions">
+                    <button class="btn view-btn">View</button>
+                    <button class="btn invoice-btn">Invoice</button>
+                </div>
+            </td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>

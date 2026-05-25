@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopMart - Checkout</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eaeded;
+}
+
+/* HEADER */
+
+.top-header{
+    background:#131921;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 20px;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#ff9900;
+}
+
+.location{
+    font-size:14px;
+}
+
+.search-box{
+    flex:1;
+    display:flex;
+}
+
+.search-box select,
+.search-box input{
+    padding:10px;
+    border:none;
+    outline:none;
+}
+
+.search-box button{
+    background:#febd69;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.header-links{
+    display:flex;
+    gap:20px;
+    font-size:14px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#232f3e;
+    color:white;
+    display:flex;
+    gap:20px;
+    padding:12px 20px;
+    overflow-x:auto;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+/* PAGE */
+
+.container{
+    width:95%;
+    margin:auto;
+    padding:30px 0;
+}
+
+.title{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+/* GRID */
+
+.checkout-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* BOX */
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+.box h2{
+    margin-bottom:15px;
+}
+
+/* FORM */
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+label{
+    font-weight:bold;
+    font-size:14px;
+}
+
+/* PAYMENT OPTIONS */
+
+.payment{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.payment label{
+    font-weight:normal;
+}
+
+/* ORDER ITEMS */
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+/* SUMMARY */
+
+.summary p{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+    font-size:14px;
+}
+
+.total{
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* BUTTON */
+
+.place-btn{
+    width:100%;
+    padding:12px;
+    background:#ffd814;
+    border:none;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.place-btn:hover{
+    background:#f7ca00;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .checkout-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="top-header">
+
+    <div class="logo">ShopMart</div>
+
+    <div class="location">
+        📍 Deliver to <br>
+        Mumbai 400001
+    </div>
+
+    <div class="search-box">
+        <select>
+            <option>All</option>
+        </select>
+        <input type="text" placeholder="Search ShopMart">
+        <button>🔍</button>
+    </div>
+
+    <div class="header-links">
+        <div>Hello, Sign in<br><b>Account & Lists ▾</b></div>
+        <div>Returns<br><b>& Orders</b></div>
+        <div>🛒3 Cart</div>
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+    <a href="#">☰ All</a>
+    <a href="#">Today's Deals</a>
+    <a href="#">Electronics</a>
+    <a href="#">Fashion</a>
+    <a href="#">Home & Kitchen</a>
+    <a href="#">Books</a>
+    <a href="#">Beauty</a>
+    <a href="#">Sports</a>
+    <a href="#">Toys</a>
+    <a href="#">Customer Service</a>
+</div>
+
+<!-- CONTENT -->
+
+<div class="container">
+
+    <div class="title">Checkout</div>
+
+    <div class="checkout-grid">
+
+        <!-- LEFT SIDE -->
+
+        <div>
+
+            <div class="box">
+                <h2>1. Shipping Address</h2>
+
+                <label>Full Name</label>
+                <input type="text" value="Rahul Sharma">
+
+                <label>Street Address</label>
+                <input type="text" value="221B Marine Drive">
+
+                <label>City</label>
+                <input type="text" value="Mumbai">
+
+                <label>PIN Code</label>
+                <input type="text" value="400001">
+
+                <label>Phone</label>
+                <input type="text" value="+91 9876543210">
+            </div>
+
+            <div class="box">
+                <h2>2. Payment Method</h2>
+
+                <div class="payment">
+                    <label><input type="radio" checked> 💳 Credit / Debit Card</label>
+                    <label><input type="radio"> 📱 UPI (GPay, PhonePe, Paytm)</label>
+                    <label><input type="radio"> 🏦 Net Banking</label>
+                    <label><input type="radio"> 💵 Cash on Delivery</label>
+                    <label><input type="radio"> 🅿️ ShopMart Wallet (₹500)</label>
+                </div>
+            </div>
+
+            <div class="box">
+                <h2>3. Review Items & Delivery</h2>
+                <p><b>Estimated delivery:</b> Wednesday, May 21</p>
+
+                <div class="item">Wireless Headphones × 1 <span>₹2,499</span></div>
+                <div class="item">Smart Watch Pro × 1 <span>₹5,999</span></div>
+                <div class="item">Running Shoes × 1 <span>₹1,899</span></div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div>
+
+            <div class="box summary">
+
+                <h2>Order Summary</h2>
+
+                <p><span>Items (3):</span><span>₹10,397</span></p>
+                <p><span>Shipping:</span><span>FREE</span></p>
+                <p><span>GST (18%):</span><span>₹1,871</span></p>
+                <p><span>Promo (NEW100):</span><span>−₹100</span></p>
+
+                <hr style="margin:10px 0;">
+
+                <p class="total"><span>Order Total:</span><span>₹12,168</span></p>
+
+                <button class="place-btn">Place Order</button>
+
+                <p style="font-size:12px;margin-top:10px;color:#555;">
+                    By placing your order, you agree to ShopMart terms of use and privacy notice.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

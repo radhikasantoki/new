@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShopMart Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eaeded;
+}
+
+/* top header */
+
+.header{
+background:#131921;
+color:white;
+padding:12px 20px;
+}
+
+.top-nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:35px;
+font-weight:bold;
+}
+
+.location{
+font-size:14px;
+}
+
+.search{
+flex:1;
+display:flex;
+max-width:700px;
+}
+
+.search select{
+width:70px;
+border:none;
+padding:14px;
+}
+
+.search input{
+flex:1;
+padding:14px;
+border:none;
+font-size:16px;
+}
+
+.search button{
+width:60px;
+background:#febd69;
+border:none;
+cursor:pointer;
+font-size:18px;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+font-size:14px;
+}
+
+.cart{
+font-size:22px;
+}
+
+/* second menu */
+
+.menu{
+background:#232f3e;
+padding:12px 20px;
+color:white;
+display:flex;
+gap:25px;
+overflow:auto;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+white-space:nowrap;
+}
+
+/* login card */
+
+.login-area{
+display:flex;
+justify-content:center;
+padding:60px 20px;
+}
+
+.card{
+background:white;
+width:400px;
+padding:35px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.card h2{
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-top:15px;
+margin-bottom:8px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:12px;
+border:1px solid #bbb;
+border-radius:6px;
+}
+
+button.login{
+width:100%;
+margin-top:25px;
+padding:12px;
+background:#ffd814;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+}
+
+.small{
+margin-top:20px;
+font-size:13px;
+line-height:1.5;
+}
+
+.help{
+margin-top:20px;
+color:#0066c0;
+cursor:pointer;
+}
+
+.new{
+margin-top:30px;
+text-align:center;
+color:gray;
+}
+
+.create{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:1px solid #999;
+background:#fff;
+border-radius:30px;
+}
+
+/* footer */
+
+.back{
+background:#37475a;
+color:white;
+padding:15px;
+text-align:center;
+cursor:pointer;
+}
+
+.footer{
+background:#232f3e;
+color:white;
+padding:50px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;
+}
+
+.footer h4{
+margin-bottom:20px;
+}
+
+.footer p{
+margin:8px 0;
+font-size:14px;
+}
+
+.copy{
+background:#131a22;
+color:white;
+text-align:center;
+padding:20px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header">
+
+<div class="top-nav">
+
+<div class="logo">
+ShopMart
+</div>
+
+<div class="location">
+📍 Deliver to<br>
+Mumbai 400001
+</div>
+
+<div class="search">
+
+<select>
+<option>All</option>
+</select>
+
+<input placeholder="Search ShopMart">
+
+<button>
+<i class="fa fa-search"></i>
+</button>
+
+</div>
+
+<div class="nav-links">
+
+<div>
+Hello, Sign in<br>
+<b>Account & Lists ▾</b>
+</div>
+
+<div>
+Returns<br>
+<b>& Orders</b>
+</div>
+
+<div class="cart">
+🛒3 Cart
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="menu">
+
+<a href="#">☰ All</a>
+<a href="#">Today's Deals</a>
+<a href="#">Electronics</a>
+<a href="#">Fashion</a>
+<a href="#">Home & Kitchen</a>
+<a href="#">Books</a>
+<a href="#">Beauty</a>
+<a href="#">Sports</a>
+<a href="#">Toys</a>
+<a href="#">Customer Service</a>
+
+</div>
+
+</header>
+
+
+<section class="login-area">
+
+<div class="card">
+
+<h2>Sign in</h2>
+
+<label>Email or mobile phone number</label>
+
+<input type="text">
+
+<label>Password</label>
+
+<input type="password">
+
+<button class="login">
+Continue
+</button>
+
+<div class="small">
+
+By continuing, you agree to ShopMart's
+Conditions of Use and Privacy Notice.
+
+</div>
+
+<div class="help">
+
+▸ Need help?
+
+</div>
+
+<div class="new">
+
+New to ShopMart?
+
+</div>
+
+<button class="create">
+
+Create your ShopMart account
+
+</button>
+
+</div>
+
+</section>
+
+
+<div class="back">
+⬆ Back to top
+</div>
+
+
+<footer>
+
+<div class="footer">
+
+<div>
+<h4>Get to Know Us</h4>
+<p>About ShopMart</p>
+<p>Careers</p>
+<p>Press</p>
+<p>Blog</p>
+</div>
+
+<div>
+<h4>Make Money with Us</h4>
+<p>Sell on ShopMart</p>
+<p>Become an Affiliate</p>
+<p>Advertise</p>
+</div>
+
+<div>
+<h4>Payment Products</h4>
+<p>Gift Cards</p>
+<p>Reload Wallet</p>
+<p>EMI Options</p>
+</div>
+
+<div>
+<h4>Let Us Help You</h4>
+<p>Your Account</p>
+<p>Your Orders</p>
+<p>Shipping</p>
+<p>Returns</p>
+<p>Help</p>
+</div>
+
+</div>
+
+<div class="copy">
+
+© 2026 ShopMart Inc. — Demo UI mockup for academic project
+
+</div>
+
+</footer>
+
+</body>
+</html>

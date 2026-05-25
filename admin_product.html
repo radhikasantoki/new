@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopMart Admin - Products</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+
+.header{
+    background:#1f2937;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#f59e0b;
+}
+
+.navbar{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#f59e0b;
+}
+
+/* PAGE TITLE */
+
+.page-title{
+    padding:25px;
+}
+
+.page-title h1{
+    font-size:32px;
+    color:#111827;
+}
+
+/* TOP ACTION BAR */
+
+.top-bar{
+    width:95%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    padding:12px;
+    width:300px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+.add-btn{
+    background:#10b981;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.add-btn:hover{
+    background:#059669;
+}
+
+/* TABLE */
+
+.table-container{
+    width:95%;
+    margin:auto;
+    background:white;
+    border-radius:10px;
+    overflow-x:auto;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#111827;
+    color:white;
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+/* PRODUCT IMAGE */
+
+.product-icon{
+    font-size:30px;
+}
+
+/* STATUS */
+
+.status{
+    background:#d1fae5;
+    color:#065f46;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* ACTION BUTTONS */
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    padding:8px 14px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    transition:0.3s;
+}
+
+.edit-btn{
+    background:#3b82f6;
+}
+
+.edit-btn:hover{
+    background:#2563eb;
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .page-title h1{
+        font-size:26px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+    .top-bar{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="logo">ShopMart Admin</div>
+
+    <div class="navbar">
+        <a href="#">📊 Dashboard</a>
+        <a href="#">📦 Products</a>
+        <a href="#">🧾 Orders</a>
+        <a href="#">👥 Users</a>
+        <a href="#">📈 Reports</a>
+        <a href="#">⚙️ Settings</a>
+        <a href="#">← Back to site</a>
+    </div>
+
+</div>
+
+<!-- PAGE TITLE -->
+
+<div class="page-title">
+    <h1>Products</h1>
+</div>
+
+<!-- TOP BAR -->
+
+<div class="top-bar">
+
+    <div class="search-box">
+        <input type="text" placeholder="Search products...">
+    </div>
+
+    <button class="add-btn">+ Add New Product</button>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td class="product-icon">🎧</td>
+            <td>Wireless Headphones</td>
+            <td>SKU-1000</td>
+            <td>Electronics</td>
+            <td>₹2,499</td>
+            <td>142</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">⌚</td>
+            <td>Smart Watch Pro</td>
+            <td>SKU-1001</td>
+            <td>Electronics</td>
+            <td>₹5,999</td>
+            <td>132</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">👟</td>
+            <td>Running Shoes</td>
+            <td>SKU-1002</td>
+            <td>Electronics</td>
+            <td>₹1,899</td>
+            <td>122</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">🎒</td>
+            <td>Laptop Backpack</td>
+            <td>SKU-1003</td>
+            <td>Electronics</td>
+            <td>₹999</td>
+            <td>112</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">📷</td>
+            <td>DSLR Camera</td>
+            <td>SKU-1004</td>
+            <td>Electronics</td>
+            <td>₹35,999</td>
+            <td>102</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">🔊</td>
+            <td>Bluetooth Speaker</td>
+            <td>SKU-1005</td>
+            <td>Electronics</td>
+            <td>₹1,499</td>
+            <td>92</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">☕</td>
+            <td>Coffee Maker</td>
+            <td>SKU-1006</td>
+            <td>Electronics</td>
+            <td>₹3,299</td>
+            <td>82</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">🖱️</td>
+            <td>Gaming Mouse</td>
+            <td>SKU-1007</td>
+            <td>Electronics</td>
+            <td>₹799</td>
+            <td>72</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">📚</td>
+            <td>Cookbook Bestseller</td>
+            <td>SKU-1008</td>
+            <td>Electronics</td>
+            <td>₹499</td>
+            <td>62</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="product-icon">🧘</td>
+            <td>Yoga Mat Premium</td>
+            <td>SKU-1009</td>
+            <td>Electronics</td>
+            <td>₹699</td>
+            <td>52</td>
+            <td><span class="status">Active</span></td>
+            <td>
+                <div class="actions">
+                    <button class="btn edit-btn">Edit</button>
+                    <button class="btn delete-btn">Delete</button>
+                </div>
+            </td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>
